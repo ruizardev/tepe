@@ -1,0 +1,116 @@
+/* Portada de la web (de docs/maquetas/web-portada.html). Las páginas legales siguen con estilo.css.
+   Inter: © The Inter Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org); solo letras latinas. */
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#F2F2F7;--card:#FFFFFF;--ink:#0B0B0F;--ink2:rgba(11,11,15,.62);--hair:rgba(11,11,15,.1);--accent:#1F5FCC;
+  --noche:#0A1430;--noche-alta:#162A5C;--noche-card:#1B2650;--accent-noche:#8AB4FF;
+  --sal-ya:#43A047;--corte:#E4572E;--buho:#A694FF;
+  --metro:#1E5EB0;--cercanias:#D52B1E;--bus:#00695C;--ligero:#2E8B57;
+  --sombra:0 1px 2px rgba(11,11,15,.04),0 8px 24px rgba(11,11,15,.04);
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0F1115;--card:#181B21;--ink:#ECEEF2;--ink2:rgba(236,238,242,.66);--hair:rgba(255,255,255,.12);--accent:#8AB4FF;
+  --sombra:0 1px 2px rgba(0,0,0,.2);color-scheme:dark}}
+*{box-sizing:border-box}
+html{font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip} /* las tarjetas giradas asoman 2 px */
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:10px}
+.num{font-variant-numeric:tabular-nums}
+.envoltura{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Cabecera */
+.cabecera{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.marca img{width:36px;height:36px;border-radius:10px}
+.cabecera nav{display:flex;gap:4px}
+.cabecera nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink2)}
+.cabecera nav a:hover{background:var(--hair);color:var(--ink)}
+
+/* Arriba, claro */
+.portada{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-block:40px 72px}
+.portada h1{font-size:clamp(38px,6vw,60px);line-height:1;font-weight:800;letter-spacing:-.035em;max-width:12ch}
+.portada .entrada{margin-top:20px;font-size:19px;line-height:1.5;color:var(--ink2);max-width:36ch}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.boton{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,opacity .15s}
+.boton:hover{transform:translateY(-1px)}
+.boton.principal{background:var(--accent);color:#fff}
+.boton.suave{background:var(--hair);color:var(--ink)}
+.boton svg{width:20px;height:20px}
+.sello{margin-top:20px;font-size:14px;color:var(--ink2)}
+
+/* El móvil y las tarjetas que flotan */
+.escena{position:relative;min-height:600px;display:grid;place-items:center}
+.movil{width:290px;height:600px;border-radius:46px;padding:10px;background:#05070D;box-shadow:0 30px 60px rgba(10,20,48,.18)}
+.pantalla{height:100%;border-radius:37px;overflow:hidden;background:linear-gradient(180deg,var(--noche-alta) 0,var(--noche) 220px);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.pantalla .hora-sis{display:flex;justify-content:space-between;font-size:12px;font-weight:600;opacity:.9;padding:0 8px 8px}
+.pantalla h3{font-size:26px;font-weight:700;letter-spacing:-.03em;padding:4px 6px 6px}
+.tarjeta-app{background:rgba(255,255,255,.08);border-radius:20px;padding:12px}
+.tarjeta-app .fila{display:flex;align-items:center;gap:10px}
+.tarjeta-app .fila+.fila{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.parada{font-weight:800;font-size:15px;letter-spacing:-.01em;margin-bottom:8px}
+.insignia{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:6px;font-weight:800;font-size:13px;color:#fff}
+.destino{flex:1;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.min{font-weight:700;font-size:20px;letter-spacing:-.04em}
+.min small{font-size:12px;font-weight:600;opacity:.7;margin-left:2px;letter-spacing:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12px;font-weight:600}
+.menu-app{margin-top:auto;display:flex;justify-content:space-around;background:rgba(27,38,80,.78);border-radius:999px;padding:12px 8px;font-size:11px;font-weight:600;opacity:.95}
+.menu-app span:first-child{color:var(--accent-noche)}
+
+.aviso{position:absolute;width:236px;background:var(--card);color:var(--ink);border-radius:20px;padding:12px 14px;box-shadow:var(--sombra);border:1px solid var(--hair);display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.35}
+.aviso b{display:block;font-size:14px}
+.aviso p{color:var(--ink2);font-size:13px;margin-top:2px}
+.aviso .icono{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.aviso .icono svg{width:18px;height:18px}
+.a1{top:458px;left:0;transform:rotate(-3deg)}
+.a2{top:40px;right:0;transform:rotate(2.5deg)}
+.a3{bottom:84px;right:0;transform:rotate(2deg)}
+@media (prefers-reduced-motion:no-preference){
+  .aviso{animation:flota 6s ease-in-out infinite}
+  .a2{animation-delay:-2s}.a3{animation-delay:-4s}
+  @keyframes flota{50%{translate:0 -6px}}
+}
+
+/* Abajo, la noche de la app */
+.noche{background:linear-gradient(180deg,var(--noche-alta) 0,var(--noche) 320px);color:#fff;padding:88px 0 72px}
+.noche h2{font-size:clamp(30px,4.4vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.03em;max-width:18ch}
+.noche .sub{margin-top:14px;font-size:18px;color:rgba(255,255,255,.72);max-width:48ch}
+.funciones{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.funcion{background:var(--noche-card);border-radius:20px;padding:22px;border:1px solid rgba(255,255,255,.06)}
+.funcion .icono{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:var(--accent-noche)}
+.funcion .icono svg{width:22px;height:22px}
+.funcion h3{margin-top:16px;font-size:19px;font-weight:700;letter-spacing:-.015em}
+.funcion p{margin-top:6px;color:rgba(255,255,255,.72);font-size:15px}
+.modos{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.modos span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);font-size:14px;font-weight:600}
+.modos i{width:10px;height:10px;border-radius:3px}
+.cierre{margin-top:64px;padding:32px;border-radius:24px;background:rgba(255,255,255,.06);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.cierre p{font-size:22px;font-weight:700;letter-spacing:-.02em;max-width:26ch}
+.noche .boton.principal{background:var(--accent-noche);color:#0A1430}
+
+/* Pie */
+.pie{background:var(--noche);color:rgba(255,255,255,.66);font-size:14px;padding:0 0 40px}
+.pie .envoltura{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+.pie nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+.pie a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.pie a:hover{color:#fff}
+.pie .legal{flex-basis:100%;font-size:13px;color:rgba(255,255,255,.55);max-width:80ch}
+
+
+@media (max-width:900px){
+  .portada{grid-template-columns:1fr;padding-block-start:16px}
+  .funciones{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .cabecera nav a:not(:last-child){display:none}
+  .funciones{grid-template-columns:1fr}
+  /* En el móvil, los avisos van debajo, uno tras otro: encima taparían la pantalla. */
+  .escena{min-height:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .movil{width:270px;height:560px;margin-bottom:10px}
+  .aviso{position:static;width:100%;max-width:340px;transform:none;animation:none}
+  .cierre{padding:24px}
+}
+.proximamente{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:999px;border:1px dashed var(--hair);font-weight:600;color:var(--ink2)}
+.noche .proximamente{border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.8)}

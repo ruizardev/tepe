@@ -3,27 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tepé</title>
-<meta name="description" content="El transporte público de Madrid en una app: llegadas, rutas, avisos y mapa.">
-<link rel="stylesheet" href="estilo.css">
+<title>Tepé · Sal de casa justo a tiempo</title>
+<meta name="description" content="Llegadas en directo, cuándo salir, cortes y rutas de metro, tren y autobús en más de 50 ciudades de España y sus pueblos.">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="portada.css">
 <link rel="icon" href="icono.png">
 </head>
 <body>
+
+<header class="envoltura cabecera">
+  <a class="marca" href="./"><img src="icono.png" alt="" width="36" height="36">Tepé</a>
+  <nav aria-label="Principal">
+    <a href="#funciones">Qué hace</a>
+    <a href="soporte.html">Soporte</a>
+  </nav>
+</header>
+
 <main>
-<header><img src="icono.png" alt=""><a href="./">Tepé</a></header>
+  <section class="envoltura portada">
+    <div>
+      <h1>Sal de casa justo a tiempo</h1>
+      <p class="entrada">Cuánto falta para tu bus, tu metro o tu tren, cuándo salir y qué está cortado. Más de 50 ciudades y sus provincias en una app, también los pueblos.</p>
+      <div class="botones">
+        <span class="proximamente">Próximamente en Google Play</span>
+        <a class="boton principal" href="#funciones">Ver qué hace</a>
+      </div>
+      <p class="sello">Gratis. Con los datos abiertos de cada operador.</p>
+    </div>
 
-<h1>Todo el transporte, en una app</h1>
-<p>Metro, Metro Ligero, Cercanías, autobuses y bicis de Madrid: llegadas en directo, rutas, avisos, mapa y avisos de cuándo salir en tus rutas de cada día. Sin cuentas. Pronto, más ciudades.</p>
+    <div class="escena" aria-label="Ejemplo de la pantalla de Inicio con avisos">
+      <div class="movil" aria-hidden="true">
+        <div class="pantalla">
+          <div class="hora-sis num"><span>8:12</span><span>5G</span></div>
+          <h3>Inicio</h3>
+          <div class="tarjeta-app">
+            <div class="parada">Plaza de Castilla</div>
+            <div class="fila"><span class="insignia" style="background:var(--bus)">27</span><span class="destino">Embajadores</span><span class="min num">3<small>min</small></span></div>
+            <div class="fila"><span class="insignia" style="background:var(--metro)">10</span><span class="destino">Puerta del Sur</span><span class="min num">5<small>min</small></span></div>
+            <div class="fila"><span class="insignia" style="background:var(--cercanias)">C4</span><span class="destino">Parla</span><span class="min num">11<small>min</small></span></div>
+          </div>
+          <div class="tarjeta-app">
+            <div class="parada">Ir al trabajo</div>
+            <div class="fila"><span class="destino" style="opacity:1">Sal en <b class="num">4 min</b> · llegas 8:41</span></div>
+          </div>
+          <div class="chips"><span class="chip">Casa</span><span class="chip">Trabajo</span><span class="chip">Gimnasio</span></div>
+          <div class="menu-app"><span>Inicio</span><span>Rutas</span><span>Mapa</span><span>Más</span></div>
+        </div>
+      </div>
 
-<nav class="enlaces">
-<a href="privacidad.html">Política de privacidad</a>
-<a href="condiciones.html">Condiciones de uso</a>
-<a href="soporte.html">Soporte</a>
-</nav>
+      <div class="aviso a1">
+        <span class="icono" style="background:var(--sal-ya)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        <div><b>Sal ya</b><p class="num">El 27 pasa en 3 min por Plaza de Castilla</p></div>
+      </div>
+      <div class="aviso a2">
+        <span class="icono" style="background:var(--corte)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5m0 3.5v.5M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+        <div><b>Corte en la línea 1</b><p>Sin servicio entre Sol y Atocha hasta las 14:00</p></div>
+      </div>
+      <div class="aviso a3">
+        <span class="icono" style="background:#6E56CF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span>
+        <div><b>Último a casa</b><p class="num">N2 a las 23:47 desde Cibeles</p></div>
+      </div>
+    </div>
+  </section>
 
-<p class="nota">Tepé es una app independiente. No pertenece ni representa al Consorcio Regional de Transportes de Madrid, Metro de Madrid, EMT, Renfe ni a ninguna administración.</p>
+  <section class="noche" id="funciones" aria-labelledby="titulo-funciones">
+    <div class="envoltura">
+      <h2 id="titulo-funciones">Lo que miras en el andén, lo primero</h2>
+      <p class="sub">El tiempo que falta es lo más grande de la pantalla. Lo demás, cuando lo necesitas.</p>
 
-<footer>Contacto: <a href="mailto:ruizardev@gmail.com">ruizardev@gmail.com</a></footer>
+      <div class="funciones">
+        <article class="funcion">
+          <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>Llegadas en directo</h3>
+          <p>Metro, tren, bus y tranvía de tu parada, con el tiempo real del operador donde lo hay.</p>
+        </article>
+        <article class="funcion">
+          <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          <h3>Cuándo salir</h3>
+          <p>Guarda tus rutas de cada día y te avisa de cuándo salir para no esperar en la parada.</p>
+        </article>
+        <article class="funcion">
+          <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5m0 3.5v.5M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span>
+          <h3>Cortes y huelgas</h3>
+          <p>Lo que está cerrado o va con servicios mínimos, en las líneas que usas.</p>
+        </article>
+        <article class="funcion">
+          <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14"/></svg></span>
+          <h3>Rutas y mapa</h3>
+          <p>De puerta a puerta, con transbordos, y todas las paradas y estaciones en el mapa.</p>
+        </article>
+        <article class="funcion">
+          <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span>
+          <h3>También los pueblos</h3>
+          <p>Buses entre pueblos y transporte a la demanda, no solo las grandes ciudades.</p>
+        </article>
+        <article class="funcion">
+          <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></span>
+          <h3>Último a casa</h3>
+          <p>Por la noche, el último bus o búho que te deja en casa y a qué hora sale.</p>
+        </article>
+      </div>
+
+      <div class="modos" aria-label="Transportes">
+        <span><i style="background:var(--metro)"></i>Metro</span>
+        <span><i style="background:var(--cercanias)"></i>Cercanías</span>
+        <span><i style="background:var(--bus)"></i>Autobús</span>
+        <span><i style="background:var(--ligero)"></i>Tranvía y metro ligero</span>
+        <span><i style="background:#E53935"></i>Bici pública</span>
+      </div>
+
+      <div class="cierre">
+        <p>Tu parada, tu hora y nada más.</p>
+        <span class="proximamente">Próximamente en Google Play</span>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <span>© 2026 Tepé · <a href="mailto:ruizardev@gmail.com">ruizardev@gmail.com</a></span>
+    <nav aria-label="Legal">
+      <a href="privacidad.html">Privacidad</a>
+      <a href="condiciones.html">Condiciones</a>
+      <a href="soporte.html">Soporte</a>
+    </nav>
+    <p class="legal">Tepé es una app independiente. No pertenece ni representa a ningún operador de transporte ni a ninguna administración.</p>
+  </div>
+</footer>
+
 </body>
 </html>
